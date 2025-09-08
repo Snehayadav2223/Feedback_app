@@ -3,6 +3,8 @@ package Servlet.Feedback_form.session.manage;
 import java.io.IOException;
 import java.util.UUID;
 
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.Cookie;
@@ -11,7 +13,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-@WebServlet("/servlet1")
+ //@WebServlet("/servlet1")
 
 public class Request1Servlet extends HttpServlet {
 
@@ -38,11 +40,28 @@ public class Request1Servlet extends HttpServlet {
 		//session.setAttribute(username, session);
 		session.setMaxInactiveInterval(10*60);
 		
+		// catching parameters
+		
+		ServletConfig  servletConfig = getServletConfig();
+		
+	ServletContext servletContext =servletConfig.getServletContext();
+	
+	String appname = servletContext.getInitParameter("app_name");
+	
+	String initParameter = servletConfig.getInitParameter("userName");
+		
 		
 		
 		resp.setContentType("text/html");
 		resp.getWriter().println("<h1> Cookie set succesfully</h1>");
-	}
+		
+		resp.getWriter().print("""
+				
+				<h1>Context Params : %s </h1>
+				<h2>Init Params : %s </h2>
+				
+				""".formatted(appname,username));
+		}
 
 	
 	

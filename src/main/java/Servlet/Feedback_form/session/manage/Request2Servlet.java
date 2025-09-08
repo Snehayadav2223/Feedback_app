@@ -2,6 +2,8 @@ package Servlet.Feedback_form.session.manage;
 
 import java.io.IOException;
 
+import jakarta.servlet.ServletConfig;
+import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.Cookie;
@@ -10,7 +12,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-@WebServlet("/servlet2")
+//@WebServlet("/servlet2")
 
 public class Request2Servlet extends HttpServlet {
 
@@ -49,6 +51,17 @@ public class Request2Servlet extends HttpServlet {
 			 }
 		 }
 		 
+		 
+		// catching parameters
+			
+			ServletConfig  servletConfig = getServletConfig();
+			
+		ServletContext servletContext =servletConfig.getServletContext();
+		
+		String appname = servletContext.getInitParameter("app_name");
+		
+		String initParameter = servletConfig.getInitParameter("userEmail");
+			
 		 HttpSession session = req.getSession();
 		 String secret = (String)session.getAttribute("userSecret");
 		 content.append("""
@@ -64,8 +77,14 @@ public class Request2Servlet extends HttpServlet {
 			 writer.println("<h1> No username found in cookies</h1>");
 			 writer.println("<h1> username cookies is not thetre in request</h1>");
 		 }
-		   
+		resp.getWriter().print("""
+					
+					<h1>Context Params : %s </h1>
+					<h2>Init Params : %s </h2>
+					
+					""".formatted(appname,initParameter));	
+		}
+
 	}
 
 	
-}
